@@ -3,3 +3,11 @@
 target/
 dbt_packages/
 logs/
+
+# credentials — never commit
+dbt_cloud.yml
+profiles.yml
+.user.yml
+.secrets/
+*.json
+!package-lock.json

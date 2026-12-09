@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: group10_raw
-    database: mehdi-baruch
+    database: "{{ target.project }}"  # was mehdi-baruch; builds in whichever GCP project dbt connects to
     schema: nyc_project_raw_data
     tables:
       - name: source_nyc_open_restaurant_inspections
