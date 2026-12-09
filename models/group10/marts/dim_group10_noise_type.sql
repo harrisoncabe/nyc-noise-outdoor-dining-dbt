@@ -3,7 +3,8 @@
 with noise_types as (
     select distinct
         complaint_type as problem,
-        descriptor as problem_detail
+        descriptor as problem_detail,
+        noise_source
     from {{ ref('stg_311_noise_complaints') }}
 )
 
@@ -13,5 +14,6 @@ select
         coalesce(problem_detail, '')
     )) as noise_type_key,
     problem,
-    problem_detail
+    problem_detail,
+    noise_source
 from noise_types
