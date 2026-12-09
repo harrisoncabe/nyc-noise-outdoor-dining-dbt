@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: int_group10_venue_noise_complaints
+    description: Venue-related 311 commercial noise complaints inside the analysis window.
+    columns:
+      - name: request_id
+        data_tests: [unique, not_null]
+      - name: noise_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Loud Music/Party', 'Banging/Pounding', 'Loud Talking', 'Loud Television']
+
+  - name: int_group10_outdoor_dining_inspections
+    description: Open Restaurants inspections inside the analysis window, with outcome buckets.
+    columns:
+      - name: inspection_id
+        data_tests: [unique, not_null]
+      - name: outcome_group
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['compliant', 'non_compliant', 'enforcement', 'skipped', 'other']
+
+  - name: agg_group10_borough_month
+    description: Borough x month. Venue noise complaints and outdoor dining inspections side by side.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [borough, month]
+    columns:
+      - name: borough
+        data_tests: [not_null]
+      - name: month
+        data_tests: [not_null]
+
+  - name: agg_group10_zip
+    description: One row per ZIP. Outdoor dining density vs venue noise complaints.
+    columns:
+      - name: zip_code
+        data_tests: [unique, not_null]
+
+  - name: agg_group10_borough_day_of_week
+    description: Borough x day of week. Venue noise complaints and inspections by weekday.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [borough, day_of_week_num]

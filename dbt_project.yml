@@ -21,6 +21,12 @@ clean-targets:
  - "target"
  - "dbt_packages"
 
+# Analysis window: the period both sources cover (Open Restaurants inspections
+# start Jul 2020; we stop at Apr 2024). Change here to move every analysis model.
+vars:
+  analysis_start_date: '2020-07-01'
+  analysis_end_date: '2024-04-30'
+
 # Set up models, which are basically SQL files, to create tables
 models:
  nyc_analytics:
@@ -30,3 +36,7 @@ models:
      staging:
        +materialized: table
        +schema: nyc_project_staging_dev
+
+     analysis:
+       +materialized: table
+       +schema: nyc_project_marts_dev
