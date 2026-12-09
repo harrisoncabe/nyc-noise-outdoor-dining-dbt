@@ -22,23 +22,6 @@ models:
  nyc_analytics:
    +materialized: table
 
-   assignment_work:
-     staging:
-       +materialized: table
-       +schema: nyc_homework_staging
-
-     marts:
-       +materialized: table
-       +schema: nyc_homework_warehouse_marts
-      
-       conformed:
-         +materialized: table
-
-       dob_job_filings:
-         +materialized: table
-
-       dot_311:
-         +materialized: table
    group10:
      staging:
        +materialized: table
