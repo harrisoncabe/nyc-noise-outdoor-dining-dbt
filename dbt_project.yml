@@ -5,6 +5,10 @@ config-version: 2
 # Some default settings for dbt
 profile: 'default'
 
+# dbt Cloud CLI: which dbt Cloud project to run against (not a secret)
+dbt-cloud:
+  project-id: 70506183171285
+
 model-paths: ["models"]
 analysis-paths: ["analyses"]
 test-paths: ["tests"]
